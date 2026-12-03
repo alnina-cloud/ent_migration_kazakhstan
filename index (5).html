@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЕНТ — Миграционные процессы в Казахстане</title>
+<style>
+:root{--navy:#142b63;--blue:#2366c7;--cyan:#29b6c9;--gold:#ffbf3f;--ink:#17233d;--muted:#61708c;--bg:#eef5ff;--green:#16834a;--red:#c43d4b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#eaf5ff,#f6f0ff);color:var(--ink)}
+header{background:linear-gradient(115deg,#123b83,#1769b4 58%,#20a8bb);color:white;padding:30px 18px 25px;text-align:center}
+header .tag{display:inline-block;background:#ffcf53;color:#17336c;border-radius:30px;padding:7px 15px;font-weight:800;font-size:13px;letter-spacing:.5px}
+h1{font-size:clamp(25px,4vw,40px);margin:14px auto 8px;max-width:850px}
+header p{margin:0 auto;max-width:720px;line-height:1.5;color:#eaf5ff}
+.wrap{max-width:900px;margin:22px auto;padding:0 14px 40px}
+.panel{background:white;border-radius:20px;padding:20px;box-shadow:0 8px 25px #173b7215;margin-bottom:16px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:130px;background:#f0f6ff;border-radius:13px;padding:12px;text-align:center}
+.stat b{display:block;font-size:23px;color:#1854a4}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#e7edf7;border-radius:20px;overflow:hidden;margin-top:13px}.bar{height:100%;width:0;background:linear-gradient(90deg,#22a7bf,#ffbf3f);transition:width .2s}
+.q{border:1px solid #e4eaf4;border-radius:16px;padding:17px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.num{background:#e8f2ff;color:#1756a4;border-radius:9px;padding:6px 10px;font-weight:800}
+.kind{font-size:12px;color:#6c7890;font-weight:700}
+.question{font-size:17px;line-height:1.45;font-weight:700;margin:8px 0 13px}
+.context{background:#fff8e8;border-left:4px solid var(--gold);padding:11px 13px;border-radius:8px;margin:10px 0 13px;line-height:1.5;font-size:14px}
+label.option{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;margin:7px 0;border:1px solid #e3e9f2;border-radius:11px;cursor:pointer;line-height:1.35}
+label.option:hover{background:#f4f8ff;border-color:#9bbce8}
+input{margin-top:3px;accent-color:#2366c7;transform:scale(1.12)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:12px;padding:13px 19px;font-size:15px;font-weight:800;cursor:pointer}
+.primary{background:linear-gradient(100deg,#1755a6,#218bb7);color:white}.secondary{background:#edf2fa;color:#29436c}
+button:disabled{opacity:.55;cursor:not-allowed}
+.result{display:none}.score{font-size:36px;color:#1854a4;font-weight:900}
+.feedback{margin-top:9px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.45}
+.ok{background:#e9f8ef;color:#17683e}.bad{background:#fff0f0;color:#a42c39}
+footer{text-align:center;color:#71809a;font-size:12px;padding:15px}
+@media(max-width:560px){.panel{padding:14px}.q{padding:13px}.question{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+ <span class="tag">ПОДГОТОВКА К ЕНТ • ИСТОРИЯ КАЗАХСТАНА</span>
+ <h1>Миграционные процессы в Казахстане</h1>
+ <p>1991 год — настоящее время · 15 заданий · автоматическая проверка и разбор ответов</p>
+</header>
+<div class="wrap">
+ <section class="panel">
+  <div class="stats">
+   <div class="stat"><b>15</b><span>вопросов</span></div>
+   <div class="stat"><b>1 балл</b><span>за каждый ответ</span></div>
+   <div class="stat"><b>15 минут</b><span>рекомендуемое время</span></div>
+  </div>
+  <p><b>Инструкция:</b> выберите один правильный ответ в каждом задании. Внимательно читайте контекст. После завершения нажмите «Проверить тест» — появятся результат и пояснения.</p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <p id="progressText" style="font-size:12px;color:#61708c;margin:7px 0 0">Отвечено: 0 из 15</p>
+ </section>
+ <main id="quiz"></main>
+ <section class="panel actions">
+  <button class="primary" id="check">Проверить тест</button>
+  <button class="secondary" id="reset">Пройти заново</button>
+ </section>
+ <section class="panel result" id="result" aria-live="polite">
+  <div style="color:#61708c;font-weight:700">ВАШ РЕЗУЛЬТАТ</div>
+  <div class="score" id="score"></div>
+  <h2 id="remark"></h2>
+  <p id="summary"></p>
+  <div class="actions"><button class="primary" onclick="window.print()">Распечатать результат</button></div>
+ </section>
+ <footer>Тренировочный материал по теме «Миграционные процессы в Казахстане». Не является официальным вариантом ЕНТ.</footer>
+</div>
+<script>
+const questions = [
+{c:"В начале 1990-х годов Казахстан столкнулся с заметным сокращением численности населения. Какой процесс был одной из главных причин?",o:["Массовая эмиграция населения","Резкое увеличение рождаемости","Массовое переселение из городов в сёла","Прекращение внутренней миграции"],a:0,e:"В учебном материале отмечен значительный отток населения за пределы республики в первые годы независимости."},
+{c:"В 1992 году был принят закон «Об иммиграции». Какое значение имело его принятие?",o:["Он заложил правовые основы регулирования иммиграционных процессов","Он запретил въезд иностранным гражданам","Он отменил право граждан на свободное передвижение","Он регулировал только внутреннюю миграцию"],a:0,e:"Закон 1992 года определил правовые основы законодательного упорядочения миграционного процесса."},
+{c:"В 1997 году был принят закон «О миграции населения». С какой задачей было связано его появление в учебном материале?",o:["С упорядочением пребывания и получения гражданства этническими казахами, прибывавшими на историческую родину","С организацией переселения населения только в крупные города","С прекращением возвращения соотечественников","С регулированием исключительно трудовой миграции из-за рубежа"],a:0,e:"В учебнике принятие закона связывается с необходимостью упорядочить пребывание и получение гражданства казахами, прибывавшими на историческую родину."},
+{c:"Определите первый этап миграционных процессов в Казахстане после обретения независимости.",o:["1991–2003 гг.","2004–2013 гг.","2014–2020 гг.","2021–2026 гг."],a:0,e:"Первый этап охватывает 1991–2003 годы и характеризуется отъездом населения за пределы республики."},
+{c:"Для первого этапа миграции (1991–2003 гг.) было характерно:",o:["Преобладание эмиграции и сокращение численности населения","Устойчивый рост населения за счёт массовой иммиграции","Отсутствие внешней миграции","Только переселение сельских жителей в города"],a:0,e:"На первом этапе усилился отток населения, в том числе русских, немцев, поляков и представителей других национальностей."},
+{c:"В 2004 году начался второй этап миграционных процессов. Какую тенденцию он отражал?",o:["Замедление темпов эмиграции и некоторый прирост населения","Полное прекращение миграции","Резкое увеличение оттока населения по сравнению с 1990-ми годами","Массовый отъезд казахов из Казахстана"],a:0,e:"С 2004 года учебник отмечает замедление темпов эмиграции и некоторый прирост населения."},
+{c:"В 1990-е годы Казахстан проводил политику возвращения этнических казахов на историческую родину. Как называется этот процесс?",o:["Репатриация","Урбанизация","Эвакуация","Ассимиляция"],a:0,e:"Репатриация — возвращение людей на историческую родину; в данном случае речь идёт о возвращении этнических казахов."},
+{c:"В сентябре 1992 года в Алматы состоялся первый Всемирный курултай казахов. Какова была его главная цель?",o:["Содействие воссоединению казахов и возвращению соотечественников на историческую родину","Создание единого экономического союза стран Азии","Обсуждение вопросов военного сотрудничества","Организация переселения населения из городов в сёла"],a:0,e:"Первый Всемирный курултай стал важным событием для объединения казахов со всего мира и поддержки возвращения соотечественников."},
+{c:"В 2008 году была принята программа «Нурлы көш». На решение какой проблемы она была направлена?",o:["Организация переселения оралманов и внутренних мигрантов в трудодефицитные регионы","Развитие международного туризма","Переселение населения исключительно в Алматы и Астану","Поддержка выезда граждан Казахстана на постоянное место жительства за рубеж"],a:0,e:"Программа «Нурлы көш» была направлена на организованное переселение соотечественников и внутренних мигрантов в трудодефицитные регионы."},
+{c:"В 2014 году начала реализовываться программа «Серпін». Какова её основная направленность?",o:["Обучение молодёжи из южных регионов в вузах и колледжах северных, восточных и западных областей","Возвращение казахов из зарубежных стран","Переселение пенсионеров в сельскую местность","Привлечение иностранных рабочих на сезонные работы"],a:0,e:"«Серпін» ориентирована на получение образования молодёжью из трудоизбыточных южных регионов в других регионах Казахстана."},
+{c:"Ситуация: выпускник из южного региона поступил в колледж северной области по программе «Серпін». Какую задачу государственной политики это решение помогает реализовать?",o:["Снижение региональных диспропорций в обеспеченности трудовыми ресурсами","Увеличение внешней эмиграции","Сокращение числа образовательных учреждений","Ограничение внутренней мобильности населения"],a:0,e:"Программа помогает направлять молодёжь из трудоизбыточных регионов в регионы, нуждающиеся в кадрах."},
+{c:"В 1994–1998 годах в Казахстане сокращалось количество сельских округов, закрывались совхозы и колхозы, ухудшалась сельская инфраструктура. Какое последствие это вызвало?",o:["Усиление миграции сельского населения в города","Массовое возвращение горожан в сёла","Прекращение трудовой миграции","Сокращение численности городского населения из-за отъезда в деревни"],a:0,e:"Разрушение сельской инфраструктуры и сокращение рабочих мест подтолкнули жителей сёл к переезду в города."},
+{c:"Какое утверждение наиболее точно характеризует внутреннюю миграцию в Казахстане в период независимости?",o:["Переезд населения из сёл и малых городов в крупные городские центры","Перемещение граждан исключительно за пределы страны","Возвращение всех эмигрантов в места прежнего проживания","Полное отсутствие миграции между областями"],a:0,e:"Учебник отмечает рост городского населения за счёт миграции из сёл, а также концентрацию населения в крупных городах."},
+{c:"Ситуация: регион испытывает нехватку работников, а в другом регионе наблюдается избыток трудовых ресурсов. Какая мера наиболее соответствует логике миграционной политики, описанной в учебнике?",o:["Организованное переселение и поддержка трудовой мобильности","Запрет на переезд между регионами","Закрытие учебных заведений в трудоизбыточном регионе","Ограничение трудоустройства переселенцев"],a:0,e:"Государственные программы переселения и обучения помогают согласовывать размещение населения с потребностями регионального рынка труда."},
+{c:"Какой общий вывод можно сделать о миграционной политике Казахстана с 1991 года?",o:["От реагирования на массовый отток населения государство перешло к регулированию миграции и поддержке переселения","Миграционная политика на всём протяжении независимости оставалась неизменной","Государство отказалось от программ поддержки репатриантов","Основной целью политики стало полное прекращение внутренней миграции"],a:0,e:"В разные периоды приоритеты менялись: сначала особенно остро стояла проблема оттока населения, затем усилились меры по поддержке репатриации, внутреннего переселения и регионального баланса."}
+];
+const quiz=document.getElementById('quiz');
+questions.forEach((q,i)=>{
+ const el=document.createElement('section');el.className='q';el.id='q'+i;
+ el.innerHTML=`<div class="qhead"><span class="num">Задание ${i+1}</span><span class="kind">ОДИН ПРАВИЛЬНЫЙ ОТВЕТ</span></div>
+ <div class="question">${q.c}</div>
+ ${q.o.map((v,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span><b>${"АБВГ"[j]}.</b> ${v}</span></label>`).join('')}
+ <div class="feedback" id="f${i}" style="display:none"></div>`;
+ quiz.appendChild(el);
+});
+function updateProgress(){let n=questions.filter((q,i)=>document.querySelector(`input[name="q${i}"]:checked`)).length;document.getElementById('bar').style.width=(n/questions.length*100)+'%';document.getElementById('progressText').textContent=`Отвечено: ${n} из ${questions.length}`;}
+document.querySelectorAll('input[type=radio]').forEach(x=>x.addEventListener('change',updateProgress));
+document.getElementById('check').addEventListener('click',()=>{
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{
+  const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+  const f=document.getElementById('f'+i);f.style.display='block';
+  if(chosen){answered++;if(+chosen.value===q.a){score++;f.className='feedback ok';f.textContent='Верно. '+q.e;}else{f.className='feedback bad';f.textContent='Неверно. '+q.e;}}
+  else{f.className='feedback bad';f.textContent='Ответ не выбран. '+q.e;}
+ });
+ const pct=Math.round(score/questions.length*100);
+ document.getElementById('score').textContent=`${score} / ${questions.length} (${pct}%)`;
+ document.getElementById('remark').textContent=score>=13?'Отличная подготовка!':score>=10?'Хороший результат!':score>=7?'Есть хороший фундамент — повторите сложные вопросы.':'Рекомендуем повторить тему и пройти тест ещё раз.';
+ document.getElementById('summary').textContent=`Вы ответили на ${answered} из ${questions.length} заданий. Разбор каждого вопроса приведён под ним.`;
+ const r=document.getElementById('result');r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+ document.getElementById('check').disabled=true;
+});
+document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('.feedback').forEach(x=>x.style.display='none');document.getElementById('check').disabled=false;document.getElementById('result').style.display='none';updateProgress();window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+</body>
+</html>
